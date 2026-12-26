@@ -1,0 +1,14 @@
+[Unit]
+Description=Shpool - Shell Session Pool
+Requires=shpool.socket
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/shpool daemon
+KillMode=mixed
+TimeoutStopSec=2s
+SendSIGHUP=yes
+OOMPolicy=continue
+
+[Install]
+WantedBy=default.target
