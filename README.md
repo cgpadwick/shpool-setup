@@ -18,7 +18,7 @@ Changes to the config file apply after shpool restarts, which ends all open sess
 
 | File | Purpose |
 |---|---|
-| `config.toml` | Uses the `vterm` engine, so `Ctrl-Space` then `Ctrl-q` detaches while Claude Code is running. |
+| `config.toml` | Uses the `vterm` engine, so `Ctrl-Space` then `Ctrl-q` detaches while Claude Code is running. If you already have a config file, the script offers to add this setting and keeps the rest, including your own detach keys. |
 | `shpool.bash` | Added to `~/.bashrc`. Turns off mouse reporting and other terminal modes after a detach. |
 | `shpool.service`, `shpool.socket` | Run shpool as a systemd user service. |
 

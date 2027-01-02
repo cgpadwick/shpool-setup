@@ -86,16 +86,21 @@ else
     exit 0
 fi
 
-# 2. The config file (an existing one is left alone)
+# 2. The config file (existing settings are kept)
 if [[ ! -e $conf ]]; then
     if ask "Create $conf with the line '$(cat "$here/config.toml")'?"; then
         install -Dm644 "$here/config.toml" "$conf"
     fi
 elif grep -Eq '^[[:space:]]*session_restore_engine[[:space:]]*=[[:space:]]*"vterm"' "$conf"; then
     echo "$conf already has the vterm setting."
-else
-    echo "WARNING: $conf exists and was not changed. Add this line above any [section]:"
+elif grep -Eq '^[[:space:]]*session_restore_engine[[:space:]]*=' "$conf"; then
+    echo "WARNING: $conf sets a different session_restore_engine and was not changed."
+    echo "Detaching will not work while Claude Code is running until you change that line to:"
     echo '  session_restore_engine = "vterm"'
+elif ask "Add '$(cat "$here/config.toml")' to the top of $conf? Without it you cannot detach while Claude Code is running."; then
+    # It must go above any [section]. Writing in place keeps a symlinked config a symlink.
+    old=$(cat "$conf")
+    { cat "$here/config.toml"; printf '%s\n' "$old"; } > "$conf"
 fi
 
 # 3. The bash function
